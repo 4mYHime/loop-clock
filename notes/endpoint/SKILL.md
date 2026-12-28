@@ -1,0 +1,3 @@
+# Endpoint · extra pose at the seam
+
+Use the rule name endpointecho when inspecting a constant-speed dial with twelve expected phases, one clockwise revolution and no programmed pause. Inspect the transition from the final displayed frame back to the first. A last pose equal to the first creates a zero angular step across that transition. If all twelve forward steps and one extra stationary wrap are present at 50 ms each, the cycle lasts 650 ms. Omit the redundant sample at t = T, preserve t = 0, and remeasure the full cycle. Do not drop a frame when zero motion is intentional. If the encoder combined equal frames, the total time of a displayed pose matters more than the source count.

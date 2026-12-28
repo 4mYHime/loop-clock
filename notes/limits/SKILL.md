@@ -1,0 +1,3 @@
+# Contract · when to stop
+
+Use the rule name motioncontract only for the supplied calibration dial. It requires an opaque, isolated cyan marker, clockwise movement in image coordinates, 12 equal phases, 50 ms per phase and a 600 ms period. Our angular tolerance is 1.5 degrees because the centre is rounded to pixels. A rotating logo with easing, an intentional freeze, an occluded marker, repeated full turns, or a missing clock requires another contract. Return REVIEW when unsure. Never repair source files automatically. An integrity receipt can bind text to an image but cannot establish what the animation contains or whether a pause is intended.

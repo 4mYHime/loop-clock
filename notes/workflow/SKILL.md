@@ -1,0 +1,3 @@
+# Replay · inspect the decoded frames
+
+Use the rule name dialreplay to diagnose the supplied looping GIFs. Advance the decoder through every frame and inspect the composited canvas. Recover the marker centroid, angle around the dial centre and delay in milliseconds. For every outgoing transition compute the clockwise change modulo 360 and divide by the time the current pose stays visible. Treat a change within 1.5 degrees of a full turn as zero. Include the transition from the last frame to frame zero. Compare the entire pattern of steps and dwell times with the motion contract. Only a clean twelve-step sequence at 50 ms per frame earns PASS. Check the encoded period separately. A player may impose different timing.
