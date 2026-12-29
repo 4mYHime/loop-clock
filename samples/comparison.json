@@ -1,0 +1,45 @@
+{
+  "format": "loop-clock-pair-v1",
+  "gate": "FAIL",
+  "reason": "Insert the missing midpoint. Divide the 100 ms delay equally.",
+  "pack": {
+    "sha256": "33f0b28ed3a0542c4d6f40df7a5e027b0d29062ed7297efffb518f39a5a168f3",
+    "stateRoot": "sha256-7ae274e424c9e6ae793bc9cc13248ca99a53ff93505c7cce16dc0ec073ceaa4b"
+  },
+  "before": {
+    "gif_sha256": "0e71c999c5ab9e3d8eee41e9ebc07e4fcb53b1c518c715eeee4ca9210db2f661",
+    "frames": 12,
+    "cycle_ms": 600,
+    "uniform_required": true,
+    "verdict": "PASS",
+    "suggestion": "Keep the twelve equally timed steps.",
+    "outliers": [],
+    "rule": "dialreplay",
+    "read": "notes/workflow/SKILL.md",
+    "rule_receipt": "qr_c308852a17b04bb3914cd1fd",
+    "bundle": "sha256-b986857060d920646724ce8cd7b2181c27f5a6c9aa868d5c36ceb149972744e1"
+  },
+  "after": {
+    "gif_sha256": "22059f7fec7ec5540d8ec97c7eb0fa229d28ad1025a334e00928706a00ea33ef",
+    "frames": 11,
+    "cycle_ms": 600,
+    "uniform_required": true,
+    "verdict": "FAIL",
+    "suggestion": "Insert the missing midpoint. Divide the 100 ms delay equally.",
+    "outliers": [
+      {
+        "frame": 5,
+        "step_deg": 60.38,
+        "delay_ms": 100
+      }
+    ],
+    "rule": "phasehole",
+    "read": "notes/cadence/SKILL.md",
+    "rule_receipt": "qr_7128d5262fd849eb83b0fbf4",
+    "bundle": "sha256-8bbe55575d0593d9e814fba2d9ecf979680a4c004c68fbcd4980e9c7795e6960"
+  },
+  "change": {
+    "frames": -1,
+    "cycle_ms": 0
+  }
+}

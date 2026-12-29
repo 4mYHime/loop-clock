@@ -38,6 +38,29 @@ The first run returns REVIEW. With the explicit motion requirement, the second r
 
 Each JSON result names the measured outliers, a proposed edit, the relevant note and its replayed receipt. The checker reruns both CLI commands and compares their JSON with the published outputs before printing a recommendation. Run `.venv/bin/python test_check.py` for the decoded controls, including all twelve possible missing poses. A successful run means inspection finished. Read the verdict before acting.
 
+## Gate a pair of exports in CI
+
+Compare a known-good reference and a candidate from the same calibration dial. Declare the intended motion explicitly on **each run**. The filenames and the saved report never supply that decision.
+
+```sh
+.venv/bin/python compare.py samples/regular.gif samples/gap.gif --uniform --recheck samples/comparison.json
+```
+
+Expect **exit 1** with a JSON report. Both clips run for 600 ms. The candidate has one fewer frame. Frame 5 dwells for 100 ms and jumps about 60 degrees. Read the [saved comparison](samples/comparison.json) alongside the [reference rule](proof/dialreplay.verify.txt) and [candidate rule](proof/phasehole.verify.txt).
+
+| Exit | Meaning | Next step |
+| --- | --- | --- |
+| 0 | PASS | Both conform to the uniform motion test. |
+| 1 | FAIL | The baseline passes and the candidate has a recognized defect. Inspect the candidate's outliers. |
+| 2 | REVIEW | Check the contract, baseline or unrecognized trace. A command-line usage error also exits 2, without a report. |
+| 3 | No report | Check the input files, local verification and any saved comparison. See stderr. |
+
+To save your own evidence, omit `--recheck` and redirect stdout to a **new** JSON file. Keep the process exit status. To replay, supply the original two GIFs in order, the same flags and `--recheck` followed by that JSON file. A matching replay returns the original verdict, even if the verdict is FAIL. Never redirect output over the file you are checking.
+
+The report contains the SHA-256 of each measured GIF, measurements, both rule citations and the pack pin. It excludes the filenames and image data. Replaying reruns both measurements and the Knolo verification and citation commands for each side. It compares JSON values while ignoring key order and formatting. A renamed export can replay. A different encoding can pass the motion test but still differ from the saved evidence. Receipts verify the retrieved rules. The comparison is a reproducible local observation, with no attestation of who provided the inputs or intended the motion.
+
+Run `.venv/bin/python -m unittest discover -v` to exercise the single-file and pair workflows, including all four exit codes.
+
 ## A worked example
 
 The gap fixture takes 600 ms. Its largest measured step is about 60.38 degrees. That transition takes 100 ms, so a check on mean angular speed alone can miss the error. With an explicit uniform-motion requirement, look up **phasehole**. Restore the missing pose on the arc and split that delay into two equal delays. For the two 650 ms cases, the angle of the wrap distinguishes them. The agent can recommend dropping the final duplicate for **endpointecho** or shortening the final delay for **clockstretch**. Neither script edits a user's files during inspection.

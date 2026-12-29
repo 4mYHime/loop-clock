@@ -19,7 +19,12 @@ RULES = {
 
 
 def evaluate(path, uniform, modules):
-    steps, delays = dial.measure(path.read_bytes())
+    return {"file": path.name, **evaluate_bytes(path.read_bytes(), uniform, modules)}
+
+
+def evaluate_bytes(raw, uniform, modules):
+    """Measure the same immutable bytes a caller may want to fingerprint."""
+    steps, delays = dial.measure(raw)
     rule = dial.classify(steps, delays, known_uniform=uniform)
     verdict, note, action = RULES[rule]
     bundle = HERE / "proof" / (rule + ".json")
@@ -29,7 +34,7 @@ def evaluate(path, uniform, modules):
     with tempfile.TemporaryDirectory() as work:
         verified, citation = replay.verify_saved(bundle, modules, Path(work).resolve())
     return {
-        "file": path.name, "frames": len(steps), "cycle_ms": sum(delays),
+        "frames": len(steps), "cycle_ms": sum(delays),
         "uniform_required": uniform, "verdict": verdict, "suggestion": action,
         "outliers": [
             {"frame": i, "step_deg": round(angle, 2), "delay_ms": delay}
